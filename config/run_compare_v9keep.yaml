@@ -1,0 +1,93 @@
+﻿# 当前参数 + v9_keep.pt（对比中间）
+paths:
+  video_path: "../../mt11视频采集/mt11视频采集/main_20260729_174451.mp4"
+  detect_weights: "v9_keep.pt"
+  track_config: "configv3.yaml"
+  track_weights: "nanotrackv3.pth"
+
+detect:
+  conf_threshold: 0.25
+  imgsz: [736, 1280]
+  device: 0
+
+target_selection:
+  center: [960, 540]
+  detect_conf: 0.5
+  confirm_frames: 3
+  confirm_window: 5
+
+track:
+  score_threshold: 0.85
+
+track_verify:
+  enabled: true
+  interval: 20
+  small_interval: 15
+  small_max_side: 24
+  fast_interval: 10
+  fast_small_interval: 8
+  miss_frames: 5
+  conf_threshold: 0.25
+  loose_conf_threshold: 0.10
+  search_range: 640
+  search_range_max: 960
+  min_center_score: 0.35
+  correct_on_hit: true
+  correct_iou: 0.3
+  correct_min_conf: 0.25
+  correct_min_iou: 0.02
+  clear_min_iou: 0.05
+
+lost_recovery:
+  max_lost_count: 2
+  conf_threshold: 0.1
+  accept_conf: 0.25
+  high_conf: 0.45
+  max_frames: 10
+  search_range: 640
+  search_range_max: 1280
+  range_step: 160
+
+state_guard:
+  enabled: true
+
+start:
+  mode: "auto"
+  bbox_xywh: []
+
+output:
+  save_video: true
+  output_dir: "../outputs"
+  output_path: "../outputs/mt11/compare_mid_v9keep_current.mp4"
+
+advanced:
+  detect:
+    iou_threshold: 0.45
+    classes: [0]
+    max_det: 5
+    verbose: false
+  target_selection:
+    confirm_iou: 0.2
+    object_size: 24
+  track:
+    history_size: 10
+    kalman_history_size: 3
+    template_weight: 0.4
+    scale_weight: 0.4
+    kalman_weight: 0.2
+    tracker_conf_threshold: 0.35
+    min_scale_similarity: 0.45
+    min_center_score: 0.25
+  lost_recovery:
+    scale_weight: 0.8
+    kalman_weight: 0.2
+    min_consistency_score: 0.5
+    min_center_score: 0.5
+  state_guard:
+    edge_exit_max_frames: 5
+    edge_margin: 2
+    min_visible_ratio: 0.6
+    abnormal_exit_max_frames: 3
+    max_aspect_ratio: 3.0
+    max_area_change_ratio: 3.0
+    min_box_area: 5

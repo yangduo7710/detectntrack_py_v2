@@ -1,0 +1,12 @@
+DetectNTrack v2 差异 — 2026-08-04（续）
+
+针对「好跟踪被踢 / YOLO 过严 / since 20|15 / 紫框」：
+
+1. track.score_threshold: 0.85（减轻 J 显示四舍五入误杀）
+2. track_verify.miss_frames: 5（不再 3 次就进 lost_recovery）
+3. loose_conf_threshold: 0.10（主阈值 0.25 未中再探一次）
+4. 纠偏/局部恢复成功后 frames_since = interval-5，缩短再漂盲区
+5. since 分母：普通 20，小目标(max边<=24) 15
+6. 品红框 = L 局部候选；黄框 V 仅真正纠偏时才画
+
+备份：detectntrack_py（原版）、detectntrack_py_v2_snapshot_20260804
