@@ -94,4 +94,4 @@ def main(config_path: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "config/run_mt11_visible_v9.yaml")
+    main(sys.argv[1] if len(sys.argv) > 1 else "config/run.yaml")

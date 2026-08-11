@@ -4,6 +4,13 @@
 
 原工程备份：`../detectntrack_py/`（未改动）。
 
+## 默认资产
+
+- 默认 YAML：`config/run.yaml`，参数与已完成输出 `outputs/mt11/mt11_visible_v93_aligned_loose.mp4` 的运行参数一致。
+- 默认可见光检测权重：`config/v9.3.pt`；SHA-256 为 `b472309e3112c94073ee165ec1415cfbdacad7f7369627db37ee5f9c9b08e14f`。
+- NanoTrack：`config/configv3.yaml`、`config/nanotrackv3.pth`，并保留配置引用的 `config/mobilenetv3_small_1.0.pth`。
+- 红外任务：保留 `config/run_mt11_ir_rgbt.yaml` 与 `config/rgbt.pt`，不与可见光默认权重混用。
+
 ## 工作流程
 
 ```text
@@ -97,6 +104,6 @@ python tools/stack_compare_videos.py `
 conda activate yolo
 cd "C:\work\7.6单模态红外\detectntrack_py_v2"
 
-python run_from_config.py --check --config config/run_mt11_visible_v9.yaml
-python run_visible_eval.py config/run_mt11_visible_v9.yaml
+python run_from_config.py --check --config config/run.yaml
+python run_visible_eval.py config/run.yaml
 ```
