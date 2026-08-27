@@ -1,9 +1,9 @@
-# 默认入口：已验证的 MT11 可见光 v9.3 配置。
-# 对应验证输出：outputs/mt11/mt11_visible_v93_aligned_loose.mp4
+# 默认入口：可见光 v9.6 + 纠偏开。
+# 来源：v9.6 已提交状态机默认配置。
 
 paths:
   video_path: "../../mt11视频采集/main_20260729_174451.mp4"
-  detect_weights: "v9.3.pt"
+  detect_weights: "v9.6.pt"
   track_config: "configv3.yaml"
   track_weights: "nanotrackv3.pth"
 
@@ -60,7 +60,7 @@ start:
 output:
   save_video: true
   output_dir: "../outputs"
-  output_path: "../outputs/mt11/mt11_visible_v93_default.mp4"
+  output_path: "../outputs/mt11/mt11_visible_v96_default.mp4"
 
 advanced:
   detect:

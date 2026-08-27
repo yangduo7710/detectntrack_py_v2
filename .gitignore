@@ -4,3 +4,15 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+*.mp4
+_clip_preview/
+_batch_v96_wsl.log
+_batch_v96_wsl.py
+_tmp_*.py
+本地v2-9.6跟踪/
+9.3vs9/
+config/v9.3.pt
+config/v9.5.pt
+config/run_mt11_visible_v96.yaml
+config/run_mt11_visible_v96_nocorrect.yaml
+config/run_v96_committed_default.yaml

@@ -6,8 +6,8 @@
 
 ## 默认资产
 
-- 默认 YAML：`config/run.yaml`，参数与已完成输出 `outputs/mt11/mt11_visible_v93_aligned_loose.mp4` 的运行参数一致。
-- 默认可见光检测权重：`config/v9.3.pt`；SHA-256 为 `b472309e3112c94073ee165ec1415cfbdacad7f7369627db37ee5f9c9b08e14f`。
+- 默认 YAML：`config/run.yaml`（可见光 v9.6，**纠偏开** `correct_on_hit: true`）。
+- 默认可见光检测权重：`config/v9.6.pt`；SHA-256 为 `6c79c70e5b700f9cee3859bc3cf4782edeecec46e836370cfed7e3ad1a77c466`。
 - NanoTrack：`config/configv3.yaml`、`config/nanotrackv3.pth`，并保留配置引用的 `config/mobilenetv3_small_1.0.pth`。
 - 红外任务：保留 `config/run_mt11_ir_rgbt.yaml` 与 `config/rgbt.pt`，不与可见光默认权重混用。
 

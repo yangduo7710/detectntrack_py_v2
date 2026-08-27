@@ -47,7 +47,7 @@ def test_runtime_config_rejects_imgsz_sequences_without_two_values(tmp_path, img
         read_runtime_config(str(config_path))
 
 
-def test_default_config_uses_preserved_v93_assets():
+def test_default_config_uses_v96_assets():
     project = Path(__file__).resolve().parents[1]
     config_path = project / "config" / "run.yaml"
 
@@ -57,7 +57,7 @@ def test_default_config_uses_preserved_v93_assets():
         r"C:\work\7.6单模态红外\mt11视频采集\main_20260729_174451.mp4"
     ).resolve()
     assert runtime_config["detect_weights"].resolve() == (
-        project / "config" / "v9.3.pt"
+        project / "config" / "v9.6.pt"
     ).resolve()
     assert runtime_config["track_config"].resolve() == (
         project / "config" / "configv3.yaml"
@@ -66,5 +66,5 @@ def test_default_config_uses_preserved_v93_assets():
         project / "config" / "nanotrackv3.pth"
     ).resolve()
     assert runtime_config["output_path"].resolve() == Path(
-        r"C:\work\7.6单模态红外\detectntrack_py_v2\outputs\mt11\mt11_visible_v93_default.mp4"
+        r"C:\work\7.6单模态红外\detectntrack_py_v2\outputs\mt11\mt11_visible_v96_default.mp4"
     ).resolve()
